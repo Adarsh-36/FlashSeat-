@@ -1,0 +1,1 @@
+/*healthcheck: Verifies live connectivity for both MongoDB (mongoose.connection.readyState === 1) and Redis (await redis.ping()), returning 200 OK with service status and uptime, or 503 Service Unavailable if either dependency is degraded.*/
