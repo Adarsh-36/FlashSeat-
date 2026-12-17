@@ -88,7 +88,7 @@ const enqueueCheckoutJob = async ({
         throw new ApiError(400, "idempotencyKey is required to enqueue checkout");
     }
 
-    const jobId = `checkout:${orderId}`;
+    const jobId = `checkout-${orderId}`;
 
     const job = await checkoutQueue.add(
         CHECKOUT_JOB_NAME,

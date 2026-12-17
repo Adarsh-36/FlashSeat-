@@ -33,6 +33,8 @@ const createRedisConnection = (options = {}, label = "Redis(BullMQ)") => {
     const client = new Redis(REDIS_URL, {
         maxRetriesPerRequest: null,
         enableReadyCheck: false,
+        keepAlive: 10000,
+        connectTimeout: 15000,
         retryStrategy: defaultRetryStrategy,
         ...options,
     });
@@ -49,6 +51,8 @@ const redis = attachRedisListeners(
     new Redis(REDIS_URL, {
         maxRetriesPerRequest: 3,
         enableReadyCheck: true,
+        keepAlive: 10000,
+        connectTimeout: 15000,
         retryStrategy: defaultRetryStrategy,
     }),
     "Redis"
