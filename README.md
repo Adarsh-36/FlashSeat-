@@ -33,9 +33,7 @@
 
 ![FlashSeat Database Schema](./docs/database-schema.png)
 
-> *Save the schema diagram image as `docs/database-schema.png` in the repository root so GitHub renders it automatically.*
-
-![FlashSeat Database Schema](./docs/architecture.png)
+![FlashSeat System Architecture](./docs/architecture.png)
 
 ### MongoDB Collections
 | Collection | Key Fields | Indexes & Notes |
@@ -125,6 +123,9 @@ FlashSeat/
     │   ├── pages/                     # Events, EventDetail, OrderCheckout, Orders, Admin, Auth
     │   └── utils/                     # Formatters & lock expiry helpers
     └── vite.config.js
+```
+
+---
 
 ## Local Setup
 
@@ -207,5 +208,4 @@ The audit script verifies:
 3. **Redis ↔ MongoDB lock parity** (no expired holds or dangling Redis lock keys).
 4. **Order & BullMQ queue health** (no stuck `PROCESSING` orders).
 
----
 
