@@ -276,7 +276,7 @@ const getOrderById = asyncHandler(async (req, res) => {
 
     const order = await Order.findById(orderId)
         .populate("eventId", "title venue eventDate status")
-        .populate("seatIds", "seatNumber tier price status");
+        .populate("seatIds", "seatNumber tier price status lockExpiresAt");
 
     if (!order) {
         throw new ApiError(404, "Order not found");

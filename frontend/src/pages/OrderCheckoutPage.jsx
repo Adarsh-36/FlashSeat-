@@ -44,7 +44,9 @@ export default function OrderCheckoutPage() {
     const [checkoutKey] = useState(() => generateIdempotencyKey("chk"));
 
     const lockExpiresAt =
-        location.state?.lockExpiresAt || getOrderLockExpiry(orderId);
+        location.state?.lockExpiresAt ||
+        getOrderLockExpiry(orderId) ||
+        order?.seatIds?.[0]?.lockExpiresAt;
     const [secondsLeft, setSecondsLeft] = useState(null);
 
     const fetchOrder = useCallback(async () => {
