@@ -77,11 +77,19 @@ export default function EventDetailPage() {
             const tier = TIER_ORDER.includes(seat.tier) ? seat.tier : "GENERAL";
             groups[tier].push(seat);
         }
-        return TIER_ORDER.filter((t) => groups[t].length > 0).map((tier) => ({
-            tier,
-            seats: groups[tier],
-            price: groups[tier][0]?.price ?? 0,
-        }));
+        return TIER_ORDER.filter((t) => groups[t].length > 0).map((tier) => {
+            const sortedSeats = [...groups[tier]].sort((a, b) =>
+                String(a.seatNumber).localeCompare(String(b.seatNumber), undefined, {
+                    numeric: true,
+                    sensitivity: "base",
+                })
+            );
+            return {
+                tier,
+                seats: sortedSeats,
+                price: sortedSeats[0]?.price ?? 0,
+            };
+        });
     }, [seats]);
 
     const selectedSeats = useMemo(() => {
