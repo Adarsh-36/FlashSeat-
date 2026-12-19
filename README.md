@@ -1,11 +1,10 @@
 # FlashSeat — High-Concurrency Event Ticketing & Flash-Sale Engine
 
-**FlashSeat** is a full-stack event ticketing and flash-sale engine built to handle intense concurrent traffic without overselling or double-booking seats. It combines **atomic Redis Lua locks**, **MongoDB ACID multi-document transactions**, **idempotent checkout APIs**, **asynchronous BullMQ workers**, and a **distributed reaper daemon** to keep inventory strictly consistent under load.
+[![Live Demo](https://img.shields.io/badge/LIVE%20DEMO-FLASH--SEAT--FRONTEND.VERCEL.APP-E11D48?style=for-the-badge&logo=vercel&logoColor=white)](https://flash-seat-frontend.vercel.app)
+[![API Status](https://img.shields.io/badge/API%20STATUS-RENDER%20LIVE-10B981?style=for-the-badge&logo=render&logoColor=white)](https://flashseat-5mwg.onrender.com/api/v1/healthcheck)
+[![Stack](https://img.shields.io/badge/STACK-MERN%20%2B%20REDIS%20%2B%20BULLMQ-0284C7?style=for-the-badge&logo=redis&logoColor=white)](#tech-stack)
 
-### Live Deployments
-- **Frontend (Vercel):** [https://flash-seat-frontend.vercel.app](https://flash-seat-frontend.vercel.app)
-- **Backend API (Render):** [https://flashseat-5mwg.onrender.com/api/v1](https://flashseat-5mwg.onrender.com/api/v1)
-- **Healthcheck:** [https://flashseat-5mwg.onrender.com/api/v1/healthcheck](https://flashseat-5mwg.onrender.com/api/v1/healthcheck)
+**FlashSeat** is a full-stack event ticketing and flash-sale engine built to handle intense concurrent traffic without overselling or double-booking seats. It combines **atomic Redis Lua locks**, **MongoDB ACID multi-document transactions**, **idempotent checkout APIs**, **asynchronous BullMQ workers**, and a **distributed reaper daemon** to keep inventory strictly consistent under load.
 
 ---
 
@@ -207,5 +206,4 @@ The audit script verifies:
 2. **Seat count conservation** (`AVAILABLE + LOCKED + SOLD === event.totalSeats` and `AVAILABLE === event.availableSeats`).
 3. **Redis ↔ MongoDB lock parity** (no expired holds or dangling Redis lock keys).
 4. **Order & BullMQ queue health** (no stuck `PROCESSING` orders).
-
 
